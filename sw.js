@@ -1,5 +1,5 @@
 /* 球球，请签收 — PWA 离线缓存（首次打开时边用边缓存，之后可离线 / 快速启动） */
-const CACHE = 'qiqiu-pwa-v1';
+const CACHE = 'qiqiu-pwa-v2';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
