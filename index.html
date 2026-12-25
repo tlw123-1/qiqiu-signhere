@@ -441,6 +441,63 @@ img{display:block}
 #toast.gold{color:#5d3a42;background:linear-gradient(180deg,#fff6e4,#f1d3ad);border-color:#c48f62}
 #rotate-hint{display:none;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:200;padding:6px 14px;border-radius:14px;background:rgba(50,28,38,.82);color:#ffe8d2;font-family:var(--sans);font-size:11px;letter-spacing:1.5px;pointer-events:none;white-space:nowrap}
 body.rotated #rotate-hint{display:block}
+
+/* ---------- 口令锁屏 ---------- */
+#lock-screen{position:absolute;inset:0;z-index:96;display:none;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity .5s ease;background:radial-gradient(circle at 50% 32%,rgba(106,62,80,.34) 0%,rgba(48,25,36,.78) 55%,rgba(22,11,17,.94) 100%);-webkit-backdrop-filter:blur(9px) saturate(1.12);backdrop-filter:blur(9px) saturate(1.12)}
+#lock-screen.show{display:flex;opacity:1}
+#lock-screen.unlock{opacity:0;pointer-events:none}
+#lock-screen::before{content:"❀";position:absolute;left:-38px;top:-50px;font-size:250px;line-height:1;color:rgba(255,224,205,.07);transform:rotate(-18deg);pointer-events:none}
+#lock-screen::after{content:"✦";position:absolute;right:2%;top:9%;font-size:150px;line-height:1;color:rgba(255,230,205,.08);pointer-events:none}
+.lk-orb{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+.lk-orb.a{width:470px;height:470px;left:6%;top:16%;background:radial-gradient(circle,rgba(255,183,206,.24) 0,rgba(255,183,206,0) 68%)}
+.lk-orb.b{width:560px;height:560px;right:2%;bottom:-16%;background:radial-gradient(circle,rgba(160,120,235,.18) 0,rgba(160,120,235,0) 68%)}
+.lk-card{position:relative;z-index:1;width:920px;min-height:454px;display:grid;grid-template-columns:404px 1fr;background:linear-gradient(160deg,rgba(255,252,247,.985) 0%,rgba(251,235,230,.985) 58%,rgba(246,221,224,.99) 100%);border:2px solid #d2a17e;border-radius:28px;box-shadow:0 0 0 7px rgba(255,240,225,.17),0 34px 86px rgba(8,3,7,.62),inset 0 0 0 1px rgba(255,255,255,.9);overflow:hidden}
+#lock-screen.show .lk-card{animation:lkCardIn .68s cubic-bezier(.2,.8,.2,1) both}
+#lock-screen.unlock .lk-card{transform:translateY(-10px) scale(1.022);transition:transform .45s ease}
+@keyframes lkCardIn{from{opacity:0;transform:translateY(18px) scale(.968)}to{opacity:1;transform:none}}
+.lk-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(203,154,114,.35);border-radius:20px;pointer-events:none;z-index:4}
+.lk-flower{position:absolute;z-index:5;color:#c99b76;font-size:14px;line-height:1;opacity:.75;pointer-events:none}
+.lk-flower.tl{left:16px;top:13px}.lk-flower.tr{right:16px;top:13px}.lk-flower.bl{left:16px;bottom:13px}.lk-flower.br{right:16px;bottom:13px}
+.lk-left{position:relative;padding:26px 30px 22px;background:radial-gradient(circle at 50% 16%,rgba(236,166,186,.3) 0,rgba(236,166,186,0) 46%),linear-gradient(165deg,#7e4a61 0%,#5d3749 58%,#422635 100%);border-right:2px solid #cfa072;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff2e2;overflow:hidden}
+.lk-left::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,228,210,.17) 1px,transparent 1.7px);background-size:18px 18px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 58%);mask-image:linear-gradient(180deg,#000 0%,transparent 58%);pointer-events:none}
+.lk-left::after{content:"“";position:absolute;left:14px;top:-30px;font-family:Georgia,serif;font-size:170px;line-height:1;color:rgba(255,222,205,.09);pointer-events:none}
+.lk-pic-wrap{position:relative;z-index:1;width:136px;height:136px;margin-top:2px;animation:lkFloat 4s ease-in-out infinite}
+@keyframes lkFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(1.2deg)}}
+.lk-pic{width:100%;height:100%;border-radius:50%;padding:5px;background:linear-gradient(145deg,#ffedcf 0%,#d6a576 52%,#f8ddb8 100%);box-shadow:0 14px 28px rgba(16,6,11,.42),0 0 0 1px rgba(255,246,232,.35),0 0 0 8px rgba(255,225,196,.08)}
+.lk-pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;border:2px solid #7b4659;display:block;background:#f4dfe1}
+.lk-badge{position:absolute;right:-7px;bottom:0;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffaf0,#f0d6c1 70%,#dcb79b);border:1.5px solid #bb896a;box-shadow:0 5px 12px rgba(20,8,14,.36),inset 0 0 0 2px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#8d4e64}
+.lk-badge svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lk-kicker{position:relative;z-index:1;margin-top:16px;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:3.4px;color:#edc195;padding-left:4px}
+.lk-title{position:relative;z-index:1;margin:7px 0 0;font-size:34px;font-weight:800;line-height:1.25;letter-spacing:6px;color:#fff3e2;text-shadow:0 3px 12px rgba(15,6,11,.35);padding-left:6px}
+.lk-title em{display:block;font-style:normal;font-size:20px;letter-spacing:3px;color:#ffd6c3;margin-top:5px;font-weight:600;padding-left:3px}
+.lk-div{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:13px 0 8px;width:210px}
+.lk-div i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#e6bd93)}
+.lk-div i:last-child{background:linear-gradient(90deg,#e6bd93,transparent)}
+.lk-div em{font-style:normal;color:#f2c9a2;font-size:12px}
+.lk-sub{position:relative;z-index:1;margin:0;font-size:14.5px;line-height:1.8;letter-spacing:1px;color:#f0d8cb}
+.lk-mini{position:relative;z-index:1;margin-top:auto;padding:7px 15px;border:1px solid rgba(238,196,160,.32);border-radius:15px;background:rgba(30,14,22,.24);font-family:var(--sans);font-size:10.5px;letter-spacing:1.2px;color:#e9c2ab;white-space:nowrap}
+.lk-right{position:relative;padding:25px 42px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.92) 0,rgba(255,255,255,0) 62%)}
+.lk-rhead{display:flex;align-items:center;gap:11px;margin-bottom:15px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:4px;color:#b58a8f;padding-left:4px}
+.lk-rhead i{width:44px;height:1px;background:linear-gradient(90deg,transparent,#d3ab90)}
+.lk-rhead i:last-child{background:linear-gradient(90deg,#d3ab90,transparent)}
+.lk-dots{display:flex;gap:16px;margin-bottom:11px}
+.lk-dot{position:relative;width:62px;height:72px;border-radius:18px;background:linear-gradient(180deg,#fffdf9,#f7eadf);border:1.5px solid #d9b096;box-shadow:inset 0 2px 5px rgba(120,75,90,.07),0 6px 13px rgba(90,50,65,.12);display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;font-size:36px;font-weight:700;color:#6c3e50;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;line-height:1}
+.lk-dot:not(.filled)::after{content:"♡";position:absolute;font-family:Georgia,serif;font-size:19px;color:rgba(190,138,150,.35)}
+.lk-dot.filled{border-color:#c98196;background:linear-gradient(180deg,#fff9f6,#fdebe9);transform:translateY(-3px);box-shadow:0 9px 18px rgba(170,85,110,.24),inset 0 0 0 2px rgba(255,255,255,.85);animation:lkPop .22s ease}
+@keyframes lkPop{0%{transform:translateY(0) scale(.9)}100%{transform:translateY(-3px) scale(1)}}
+.lk-dots.shake{animation:lkShake .42s ease}
+@keyframes lkShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.lk-msg{height:22px;margin-bottom:11px;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:1.4px;color:#a57f88;text-align:center}
+.lk-msg.err{color:#c24e6d}
+.lk-msg.ok{color:#5e8a69}
+.lk-pad{display:grid;grid-template-columns:repeat(3,104px);gap:11px}
+.lk-pad button{height:58px;border-radius:17px;background:linear-gradient(180deg,#fffefb 0%,#fbf2e8 55%,#f3e1d2 100%);border:1.5px solid #d8ae93;box-shadow:0 4px 0 #d3ad92,0 7px 13px rgba(70,35,48,.13),inset 0 1px 0 rgba(255,255,255,.95);font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700;color:#633d4c;cursor:pointer;transition:transform .07s ease,box-shadow .07s ease,filter .15s;touch-action:manipulation}
+.lk-pad button:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.lk-pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #d3ad92,0 2px 5px rgba(70,35,48,.12)}
+.lk-pad button.fn{font-family:var(--sans);font-size:16.5px;font-weight:700;letter-spacing:1px;color:#965f72;background:linear-gradient(180deg,#fbf0ec,#f0dade);border-color:#d8b1ae;box-shadow:0 4px 0 #d1afac,0 7px 13px rgba(70,35,48,.11),inset 0 1px 0 rgba(255,255,255,.85)}
+.lk-tip{margin-top:13px;font-family:var(--sans);font-size:10.5px;letter-spacing:1.2px;color:#b39095}
+.lk-foot{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:3px;color:rgba(255,226,207,.58);z-index:1}
+
 </style>
 </head>
 <body>
@@ -614,6 +671,40 @@ body.rotated #rotate-hint{display:block}
         <div class="cb-sub" id="cb-sub">已收入回忆相册</div>
         <div class="cb-hint">轻触继续</div>
       </div>
+    </div>
+
+    <!-- ===== 口令锁屏 ===== -->
+    <div id="lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="输入签收口令">
+      <div class="lk-orb a"></div><div class="lk-orb b"></div>
+      <div class="lk-card">
+        <span class="lk-flower tl">✦</span><span class="lk-flower tr">✦</span><span class="lk-flower bl">❀</span><span class="lk-flower br">❀</span>
+        <div class="lk-left">
+          <div class="lk-pic-wrap">
+            <div class="lk-pic"><img src="assets/ui/portrait.jpg" alt="球球"></div>
+            <div class="lk-badge"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+          </div>
+          <div class="lk-kicker">PRIVATE LETTER · 只给被邀请的人</div>
+          <h2 class="lk-title">球球的情书<em>需要口令才能拆开</em></h2>
+          <div class="lk-div"><i></i><em>❀</em><i></i></div>
+          <p class="lk-sub">输入 4 位签收口令，<br>信封才会为你打开 ♡</p>
+          <div class="lk-mini">❀ 口令由分享给你的人告诉你哦</div>
+        </div>
+        <div class="lk-right">
+          <div class="lk-rhead"><i></i>SIGN HERE · 签收口令<i></i></div>
+          <div class="lk-dots" id="lk-dots">
+            <span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span>
+          </div>
+          <div class="lk-msg" id="lk-msg">请输入 4 位口令</div>
+          <div class="lk-pad" id="lk-pad">
+            <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+            <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+            <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+            <button type="button" class="fn" data-key="clear">清空</button><button type="button" data-key="0">0</button><button type="button" class="fn" data-key="back">⌫</button>
+          </div>
+          <div class="lk-tip">输入第 4 位后自动验证 ♡</div>
+        </div>
+      </div>
+      <div class="lk-foot">QIUQIU'S LETTER · 口令保护中 ♡</div>
     </div>
 
     <!-- ===== 过渡 ===== -->
@@ -2354,6 +2445,12 @@ document.addEventListener('keydown', e => {
 
 document.addEventListener('keydown', e => {
   const key = e.key;
+  if (lockOpen) {
+    if (/^\d$/.test(key)) { e.preventDefault(); lockPress(key); }
+    else if (key === 'Backspace') { e.preventDefault(); lockPress('back'); }
+    else if (key === 'Delete') { e.preventDefault(); lockPress('clear'); }
+    return;
+  }
   if (key === 'Escape') {
     if (modalOpen) { if (modalClosable) closeModal(); e.preventDefault(); return; }
     if (activeHud === 'vn-hud' && vn.active) { openMenu(); e.preventDefault(); return; }
@@ -2455,6 +2552,97 @@ $('end-save').addEventListener('click', openEndingSaveModal);
 $('end-home').addEventListener('click', () => { sfx('click'); goTitle(); });
 $('end-gallery').addEventListener('click', openGallery);
 
+
+/* ============================================================
+   入口口令锁屏（前端轻量门锁，仅作防随手点开）
+   ============================================================ */
+const LOCK_HASH = 'd46d9ad8bb57ec0e8c222d4097ab36a1ff7274b52e53f0bb9a2b66f8b480b08e';
+const LOCK_FNV = '88e0096f';
+let lockPin = '', lockBusy = false, lockOpen = false;
+const lockEl = $('lock-screen');
+const lockDotEls = Array.from(lockEl.querySelectorAll('.lk-dot'));
+const lockMsgEl = $('lk-msg');
+const lockDotsEl = $('lk-dots');
+function unlockedThisSession() {
+  try { return sessionStorage.getItem('qiqiu_unlocked') === '1'; } catch (e) { return false; }
+}
+function markUnlocked() {
+  try { sessionStorage.setItem('qiqiu_unlocked', '1'); } catch (e) {}
+}
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+async function pinMatches(pin) {
+  const raw = 'qiqiu:' + pin;
+  try {
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === LOCK_HASH;
+    }
+  } catch (e) {}
+  return fnv1a(raw) === LOCK_FNV;
+}
+function updateLockDots() {
+  lockDotEls.forEach((d, i) => {
+    if (i < lockPin.length) { d.textContent = lockPin[i]; d.classList.add('filled'); }
+    else { d.textContent = ''; d.classList.remove('filled'); }
+  });
+}
+function showLockScreen() {
+  lockOpen = true; lockBusy = false; lockPin = '';
+  updateLockDots();
+  lockMsgEl.textContent = '请输入 4 位口令'; lockMsgEl.className = 'lk-msg';
+  showHud(null);
+  lockEl.classList.remove('hidden', 'unlock');
+  requestAnimationFrame(() => lockEl.classList.add('show'));
+}
+async function lockSuccess() {
+  lockOpen = false; markUnlocked(); AudioMgr.unlock(); sfx('unlock');
+  lockMsgEl.textContent = '口令正确，正在拆开信封…'; lockMsgEl.className = 'lk-msg ok';
+  lockEl.classList.add('unlock');
+  await sleep(480);
+  lockEl.classList.add('hidden'); lockEl.classList.remove('show', 'unlock');
+  showHud('title-hud');
+  updateTitleHUD(); updateAffDisplay();
+  let dev = null;
+  try { dev = new URLSearchParams(location.search).get('dev'); } catch (e) {}
+  if (dev) maybeDev();
+}
+function lockFail() {
+  lockBusy = true;
+  lockDotsEl.classList.remove('shake'); void lockDotsEl.offsetWidth; lockDotsEl.classList.add('shake');
+  sfx('deny');
+  lockMsgEl.textContent = '口令不对哦，再想想 ♡'; lockMsgEl.className = 'lk-msg err';
+  setTimeout(() => {
+    if (!lockOpen) return;
+    lockPin = ''; updateLockDots(); lockBusy = false;
+    lockMsgEl.textContent = '请输入 4 位口令'; lockMsgEl.className = 'lk-msg';
+  }, 480);
+}
+function lockPress(key) {
+  if (!lockOpen || lockBusy) return;
+  if (key === 'clear') { lockPin = ''; updateLockDots(); lockMsgEl.textContent = '已清空，请重新输入'; lockMsgEl.className = 'lk-msg'; sfx('click'); return; }
+  if (key === 'back') { if (lockPin.length) { lockPin = lockPin.slice(0, -1); updateLockDots(); sfx('click'); } return; }
+  if (!/^\d$/.test(key) || lockPin.length >= 4) return;
+  lockPin += key; updateLockDots(); sfx('click');
+  lockMsgEl.textContent = ''; lockMsgEl.className = 'lk-msg';
+  if (lockPin.length === 4) {
+    lockBusy = true;
+    setTimeout(async () => {
+      let ok = false;
+      try { ok = await pinMatches(lockPin); } catch (e) {}
+      if (ok) await lockSuccess(); else lockFail();
+    }, 140);
+  }
+}
+$('lk-pad').addEventListener('click', e => {
+  const b = e.target.closest('[data-key]'); if (!b) return;
+  lockPress(b.dataset.key);
+});
+
 /* ============================================================
    窗口缩放 / 自适应
    ============================================================ */
@@ -2511,9 +2699,13 @@ async function boot() {
   setActiveScene('title');
   FX.setMode('petals');
   updateTitleHUD();
-  showHud('title-hud');
-  await sleep(180);
-  maybeDev();
+  if (unlockedThisSession()) {
+    showHud('title-hud');
+    await sleep(180);
+    maybeDev();
+  } else {
+    showLockScreen();
+  }
 }
 
 async function maybeDev() {
@@ -2582,7 +2774,7 @@ window.__game = {
   goTitle, goChapters, startChapter, showEnding, enterDressup, openGallery, openProfile, openSettings, openMenu
 };
 
-boot().catch(e => { console.error(e); $('loading').classList.add('fade'); setTimeout(() => { $('loading').classList.add('hidden'); updateTitleHUD(); showHud('title-hud'); }, 300); });
+boot().catch(e => { console.error(e); $('loading').classList.add('fade'); setTimeout(() => { $('loading').classList.add('hidden'); updateTitleHUD(); if (unlockedThisSession()) showHud('title-hud'); else showLockScreen(); }, 300); });
 })();
 
 
